@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RobloxBR Guide — Tutoriais, Dicas e Truques</title>
+
+  <!-- GOOGLE ADSENSE — substitua ca-pub-XXXXXXXXXXXXXXXX pelo seu ID real -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red:    #ff3b3b;
+      --blue:   #00c8ff;
+      --yellow: #ffe94d;
+      --green:  #4dff91;
+      --bg:     #0b0e1a;
+      --panel:  #111827;
+      --card:   #161d2e;
+      --border: #1f2d45;
+      --text:   #c9d6ea;
+      --muted:  #5a6a85;
+      --white:  #eef2ff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Nunito',sans-serif;
+      font-size:16px;
+      line-height:1.7;
+      overflow-x:hidden;
+    }
+
+    /* BACKGROUND grid */
+    body::before{
+      content:'';
+      position:fixed;inset:0;
+      background-image:
+        linear-gradient(rgba(0,200,255,.03) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,200,255,.03) 1px,transparent 1px);
+      background-size:40px 40px;
+      pointer-events:none;
+      z-index:0;
+    }
+    body>*{position:relative;z-index:1;}
+
+    a{color:inherit;text-decoration:none;}
+    img{display:block;max-width:100%;}
+
+    /* ── AD HELPER ── */
+    .ad-wrap{
+      background:rgba(255,255,255,.03);
+      border:1px dashed var(--border);
+      border-radius:10px;
+      display:flex;flex-direction:column;
+      align-items:center;justify-content:center;
+      padding:8px;
+    }
+    .ad-label{
+      font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+      color:var(--muted);margin-bottom:4px;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar{
+      background:linear-gradient(135deg,#ff3b3b,#ff6b1a);
+      padding:8px 20px;
+      display:flex;align-items:center;justify-content:space-between;
+      font-size:12px;font-weight:800;letter-spacing:.08em;color:#fff;
+      flex-wrap:wrap;gap:8px;
+    }
+    .topbar span{opacity:.8;}
+
+    /* ── HEADER ── */
+    header{
+      background:var(--panel);
+      border-bottom:2px solid var(--border);
+      padding:18px 24px;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:20px;flex-wrap:wrap;
+    }
+    .logo{
+      font-family:'Orbitron',sans-serif;
+      font-size:30px;font-weight:900;
+      color:var(--white);letter-spacing:.04em;
+    }
+    .logo span{color:var(--blue);}
+    .logo sub{font-size:11px;font-family:'Nunito',sans-serif;color:var(--muted);display:block;letter-spacing:.1em;text-transform:uppercase;}
+
+    /* AD header banner */
+    .ad-header{min-width:300px;min-height:90px;flex:1;max-width:728px;}
+
+    /* ── NAV ── */
+    nav{
+      background:var(--panel);
+      border-bottom:1px solid var(--border);
+      padding:0 24px;
+      display:flex;gap:0;overflow-x:auto;
+    }
+    nav a{
+      padding:14px 16px;
+      font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+      color:var(--muted);
+      border-bottom:3px solid transparent;
+      transition:.2s;white-space:nowrap;
+    }
+    nav a:hover,nav a.active{color:var(--blue);border-color:var(--blue);}
+
+    /* ── HERO ── */
+    .hero{
+      background:linear-gradient(135deg,#0d1b3e 0%,#0b0e1a 60%),
+        url('https://images.unsplash.com/photo-1614294149010-950b698f72c0?w=1400&q=70') center/cover no-repeat;
+      background-blend-mode:multiply;
+      padding:70px 40px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:'';
+      position:absolute;bottom:0;left:0;right:0;height:3px;
+      background:linear-gradient(90deg,var(--blue),var(--green),var(--yellow),var(--red));
+    }
+    .hero-badge{
+      display:inline-block;
+      background:rgba(0,200,255,.15);
+      border:1px solid var(--blue);
+      color:var(--blue);
+      font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;
+      padding:5px 14px;border-radius:999px;margin-bottom:20px;
+    }
+    .hero h1{
+      font-family:'Orbitron',sans-serif;
+      font-size:clamp(26px,5vw,58px);
+      font-weight:900;color:var(--white);
+      line-height:1.1;margin-bottom:18px;
+    }
+    .hero h1 span{color:var(--blue);}
+    .hero p{font-size:18px;color:var(--muted);max-width:580px;margin:0 auto 30px;}
+    .btn{
+      display:inline-block;
+      background:linear-gradient(135deg,var(--blue),#0080ff);
+      color:#fff;font-weight:800;font-size:15px;letter-spacing:.05em;
+      padding:14px 32px;border-radius:10px;
+      box-shadow:0 0 28px rgba(0,200,255,.35);
+      transition:.2s;cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 0 42px rgba(0,200,255,.55);}
+
+    /* ── WRAPPER ── */
+    .wrapper{
+      max-width:1200px;margin:0 auto;
+      padding:36px 20px;
+      display:grid;
+      grid-template-columns:1fr 300px;
+      gap:36px;
+    }
+    @media(max-width:900px){.wrapper{grid-template-columns:1fr;}}
+
+    /* ── SECTION TITLES ── */
+    .sec-title{
+      font-family:'Orbitron',sans-serif;
+      font-size:18px;font-weight:900;
+      color:var(--white);
+      display:flex;align-items:center;gap:10px;
+      margin-bottom:22px;
+    }
+    .sec-title::before{
+      content:'';display:block;
+      width:4px;height:22px;
+      background:linear-gradient(180deg,var(--blue),var(--green));
+      border-radius:3px;
+    }
+
+    /* ── TUTORIAL CARDS ── */
+    .tut-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+      gap:18px;margin-bottom:32px;
+    }
+    .tut-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .tut-card:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 10px 30px rgba(0,200,255,.15);}
+    .tut-card img{width:100%;height:148px;object-fit:cover;filter:brightness(.75);}
+    .tut-card-body{padding:14px;}
+    .tut-tag{
+      font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--blue);margin-bottom:6px;
+    }
+    .tut-card h3{
+      font-family:'Orbitron',sans-serif;
+      font-size:13px;font-weight:700;
+      color:var(--white);line-height:1.35;margin-bottom:8px;
+    }
+    .tut-card p{font-size:12px;color:var(--muted);}
+    .tut-meta{
+      display:flex;gap:10px;
+      font-size:11px;color:var(--muted);margin-top:10px;
+    }
+    .diff{
+      font-size:10px;font-weight:800;padding:2px 8px;border-radius:5px;
+    }
+    .diff.facil{background:rgba(77,255,145,.12);color:var(--green);}
+    .diff.medio{background:rgba(255,233,77,.12);color:var(--yellow);}
+    .diff.dificil{background:rgba(255,59,59,.12);color:var(--red);}
+
+    /* ── BIG TUTORIAL (steps) ── */
+    .tutorial-box{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:28px;
+      margin-bottom:32px;
+    }
+    .tutorial-box h2{
+      font-family:'Orbitron',sans-serif;
+      font-size:20px;font-weight:900;color:var(--white);
+      margin-bottom:6px;
+    }
+    .tutorial-box .sub{font-size:13px;color:var(--muted);margin-bottom:22px;}
+    .steps{display:flex;flex-direction:column;gap:16px;}
+    .step{
+      display:flex;gap:16px;
+      background:rgba(255,255,255,.03);
+      border:1px solid var(--border);
+      border-radius:10px;padding:16px;
+      transition:.2s;
+    }
+    .step:hover{border-color:var(--blue);}
+    .step-num{
+      font-family:'Orbitron',sans-serif;
+      font-size:28px;font-weight:900;
+      color:rgba(0,200,255,.2);
+      line-height:1;min-width:36px;
+    }
+    .step-info h4{font-size:15px;font-weight:800;color:var(--white);margin-bottom:4px;}
+    .step-info p{font-size:13px;color:var(--muted);}
+    .tip{
+      display:inline-flex;align-items:center;gap:6px;
+      background:rgba(255,233,77,.08);
+      border:1px solid rgba(255,233,77,.2);
+      color:var(--yellow);
+      font-size:12px;font-weight:700;
+      padding:4px 10px;border-radius:6px;
+      margin-top:8px;
+    }
+
+    /* ── DICAS RÁPIDAS ── */
+    .tips-list{
+      display:flex;flex-direction:column;gap:12px;margin-bottom:32px;
+    }
+    .tip-row{
+      background:var(--card);border:1px solid var(--border);border-radius:10px;
+      padding:16px 18px;
+      display:flex;align-items:flex-start;gap:14px;
+      cursor:pointer;transition:.2s;
+    }
+    .tip-row:hover{border-color:var(--green);}
+    .tip-icon{font-size:26px;line-height:1;}
+    .tip-row h4{font-size:14px;font-weight:800;color:var(--white);margin-bottom:3px;}
+    .tip-row p{font-size:12px;color:var(--muted);}
+
+    /* ── SIDEBAR ── */
+    .sidebar{display:flex;flex-direction:column;gap:24px;}
+    .sw{
+      background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;
+    }
+    .sw-title{
+      background:var(--panel);
+      padding:12px 16px;
+      font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+      border-bottom:1px solid var(--border);
+    }
+
+    .rank-list{list-style:none;}
+    .rank-list li{
+      display:flex;align-items:center;gap:12px;
+      padding:12px 16px;border-bottom:1px solid var(--border);
+      cursor:pointer;transition:.15s;
+    }
+    .rank-list li:last-child{border-bottom:none;}
+    .rank-list li:hover{background:rgba(255,255,255,.03);}
+    .rank-n{
+      font-family:'Orbitron',sans-serif;font-size:20px;font-weight:900;
+      color:rgba(0,200,255,.2);min-width:24px;line-height:1;
+    }
+    .rank-n.gold{color:var(--yellow);}
+    .rank-n.silver{color:#aaa;}
+    .rank-n.bronze{color:#cd7f32;}
+    .rank-text h5{font-size:13px;font-weight:800;color:var(--white);}
+    .rank-text span{font-size:11px;color:var(--muted);}
+
+    .glossary{padding:16px;}
+    .glossary dl{display:flex;flex-direction:column;gap:10px;}
+    .glossary dt{font-size:13px;font-weight:800;color:var(--blue);}
+    .glossary dd{font-size:12px;color:var(--muted);}
+
+    /* ── FOOTER ── */
+    .ad-footer{
+      background:var(--panel);border-top:1px solid var(--border);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      min-height:90px;padding:10px;
+    }
+    footer{
+      background:#070a13;border-top:1px solid var(--border);
+      padding:36px 24px 20px;text-align:center;
+    }
+    footer .flogo{
+      font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:var(--white);
+    }
+    footer .flogo span{color:var(--blue);}
+    footer p{font-size:12px;color:var(--muted);margin-top:10px;}
+    .flinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+    .flinks a{font-size:12px;color:var(--muted);}
+    .flinks a:hover{color:var(--blue);}
+
+    /* scrollbar */
+    ::-webkit-scrollbar{width:6px;height:6px;}
+    ::-webkit-scrollbar-track{background:var(--bg);}
+    ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>🎮 O maior guia de Roblox em português</span>
+  <span>⭐ Atualizado em Março 2026</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div>
+    <div class="logo">Roblox<span>BR</span><sub>Guide · Tutoriais & Dicas</sub></div>
+  </div>
+
+  <!-- AD 1 — LEADERBOARD TOPO 728×90 -->
+  <div class="ad-wrap ad-header">
+    <div class="ad-label">Publicidade</div>
+    <ins class="adsbygoogle"
+         style="display:inline-block;width:728px;height:90px"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="1111111111"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="active">Início</a>
+  <a href="#comecar">Começar</a>
+  <a href="#personagem">Personagem</a>
+  <a href="#robux">Robux</a>
+  <a href="#jogos">Jogos</a>
+  <a href="#construir">Construir</a>
+  <a href="#dicas">Dicas</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🎮 Guia Completo 2026</div>
+  <h1>Aprenda a Jogar<br><span>Roblox do Zero</span></h1>
+  <p>Tudo o que você precisa saber para dominar o Roblox: criar conta, personalizar personagem, ganhar Robux e muito mais!</p>
+  <a href="#comecar" class="btn">🚀 Começar Agora</a>
+</section>
+
+<!-- MAIN WRAPPER -->
+<div class="wrapper">
+<main>
+
+  <!-- ===== SEÇÃO 1: COMEÇAR ===== -->
+  <div id="comecar" class="sec-title">🚀 Como Criar sua Conta</div>
+
+  <div class="tutorial-box">
+    <h2>Primeiros Passos no Roblox</h2>
+    <div class="sub">Siga esse guia passo a passo e comece a jogar em menos de 5 minutos!</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-info">
+          <h4>Acesse o site oficial</h4>
+          <p>Abra o navegador e vá em <strong style="color:var(--blue)">roblox.com</strong>. Clique em "Cadastrar" no topo da página. Nunca use sites falsos!</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-info">
+          <h4>Preencha seus dados</h4>
+          <p>Escolha seu nome de usuário (ele aparecerá para outros jogadores), data de nascimento e uma senha forte. O e-mail é opcional mas recomendado.</p>
+          <div class="tip">💡 Dica: use um nome único e criativo — não pode ser alterado depois!</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-info">
+          <h4>Escolha seu avatar inicial</h4>
+          <p>Após o cadastro, você vai personalizar seu avatar. Escolha entre vários estilos gratuitos disponíveis no início.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-info">
+          <h4>Baixe o Roblox Player</h4>
+          <p>Na primeira vez que tentar jogar, o Roblox pedirá para instalar o Roblox Player. É gratuito e necessário para jogar no PC.</p>
+          <div class="tip">📱 No celular: baixe o app "Roblox" direto na App Store ou Google Play</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-info">
+          <h4>Entre no seu primeiro jogo!</h4>
+          <p>Pesquise por jogos populares como <em style="color:var(--yellow)">Adopt Me</em>, <em style="color:var(--yellow)">Brookhaven</em> ou <em style="color:var(--yellow)">Blox Fruits</em> e clique em Jogar. É de graça!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AD 2 — IN-CONTENT RESPONSIVO -->
+  <div class="ad-wrap" style="margin-bottom:32px;min-height:90px;">
+    <div class="ad-label">Publicidade</div>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="2222222222"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <!-- ===== SEÇÃO 2: TUTORIAIS CARDS ===== -->
+  <div id="personagem" class="sec-title">🎨 Tutoriais em Destaque</div>
+  <div class="tut-grid">
+    <article class="tut-card">
+      <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&q=70" alt="">
+      <div class="tut-card-body">
+        <div class="tut-tag">Personagem</div>
+        <h3>Como Personalizar seu Avatar</h3>
+        <p>Roupas, acessórios e emotes gratuitos.</p>
+        <div class="tut-meta">
+          <span class="diff facil">Fácil</span>
+          <span>⏱ 3 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="tut-card">
+      <img src="https://images.unsplash.com/photo-1614294149010-950b698f72c0?w=400&q=70" alt="">
+      <div class="tut-card-body">
+        <div class="tut-tag">Robux</div>
+        <h3>Como Ganhar Robux de Graça Legalmente</h3>
+        <p>Métodos oficiais que realmente funcionam.</p>
+        <div class="tut-meta">
+          <span class="diff medio">Médio</span>
+          <span>⏱ 5 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="tut-card">
+      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&q=70" alt="">
+      <div class="tut-card-body">
+        <div class="tut-tag">Construir</div>
+        <h3>Criando seu Primeiro Jogo no Roblox Studio</h3>
+        <p>Do zero ao seu jogo publicado.</p>
+        <div class="tut-meta">
+          <span class="diff dificil">Difícil</span>
+          <span>⏱ 20 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="tut-card">
+      <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=400&q=70" alt="">
+      <div class="tut-card-body">
+        <div class="tut-tag">Segurança</div>
+        <h3>Como Proteger sua Conta de Hackers</h3>
+        <p>Ative a verificação em dois fatores.</p>
+        <div class="tut-meta">
+          <span class="diff facil">Fácil</span>
+          <span>⏱ 2 min</span>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- AD 3 — RETÂNGULO 336×280 -->
+  <div class="ad-wrap" style="margin-bottom:32px;min-height:280px;">
+    <div class="ad-label">Publicidade</div>
+    <ins class="adsbygoogle"
+         style="display:inline-block;width:336px;height:280px"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="3333333333"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <!-- ===== SEÇÃO 3: DICAS RÁPIDAS ===== -->
+  <div id="dicas" class="sec-title">⚡ Dicas Rápidas para Iniciantes</div>
+  <div class="tips-list">
+    <div class="tip-row">
+      <div class="tip-icon">🛡️</div>
+      <div>
+        <h4>Nunca compartilhe sua senha</h4>
+        <p>Nenhum jogo, influencer ou site legítimo pedirá sua senha do Roblox. Se alguém pedir, é golpe!</p>
+      </div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-icon">🎁</div>
+      <div>
+        <h4>Pegue itens gratuitos toda semana</h4>
+        <p>Na aba "Avatar Shop", filtre por "Gratuito" — centenas de roupas e acessórios sem custar Robux.</p>
+      </div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-icon">💰</div>
+      <div>
+        <h4>Robux grátis? Cuidado com scams</h4>
+        <p>Geradores de Robux são todos falsos e podem roubar sua conta. O único jeito oficial é comprar ou fazer o Roblox Premium.</p>
+      </div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-icon">🤝</div>
+      <div>
+        <h4>Entre em grupos para ganhar recompensas</h4>
+        <p>Muitos grupos no Roblox distribuem Robux e itens exclusivos para membros ativos. Vale muito a pena participar!</p>
+      </div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-icon">🖥️</div>
+      <div>
+        <h4>Use o Roblox Studio para criar e ganhar dinheiro</h4>
+        <p>Criadores de jogos populares recebem parte dos Robux gastos em seus jogos — alguns ganham mais de R$ 50 mil por mês!</p>
+      </div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-icon">🎯</div>
+      <div>
+        <h4>Atalhos de teclado úteis no PC</h4>
+        <p><strong style="color:var(--blue)">Shift + F</strong> = mostrar FPS &nbsp;·&nbsp; <strong style="color:var(--blue)">ESC</strong> = menu &nbsp;·&nbsp; <strong style="color:var(--blue)">Ctrl + Shift + F7</strong> = estatísticas de rede</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- AD 4 — MULTIPLEX NATIVO -->
+  <div class="ad-wrap" style="margin-bottom:32px;min-height:100px;">
+    <div class="ad-label">Conteúdo Patrocinado</div>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-format="autorelaxed"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="4444444444"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+</main>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+
+  <!-- AD SIDEBAR 300×250 -->
+  <div class="sw">
+    <div class="sw-title">Publicidade</div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:250px;padding:8px;">
+      <div class="ad-label">Publicidade</div>
+      <ins class="adsbygoogle"
+           style="display:inline-block;width:300px;height:250px"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="5555555555"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <!-- TOP JOGOS -->
+  <div class="sw">
+    <div class="sw-title">🏆 Top Jogos Roblox</div>
+    <ul class="rank-list">
+      <li>
+        <div class="rank-n gold">1</div>
+        <div class="rank-text"><h5>Adopt Me!</h5><span>👥 120M+ jogadores</span></div>
+      </li>
+      <li>
+        <div class="rank-n silver">2</div>
+        <div class="rank-text"><h5>Blox Fruits</h5><span>👥 98M+ jogadores</span></div>
+      </li>
+      <li>
+        <div class="rank-n bronze">3</div>
+        <div class="rank-text"><h5>Brookhaven RP</h5><span>👥 85M+ jogadores</span></div>
+      </li>
+      <li>
+        <div class="rank-n">4</div>
+        <div class="rank-text"><h5>Murder Mystery 2</h5><span>👥 72M+ jogadores</span></div>
+      </li>
+      <li>
+        <div class="rank-n">5</div>
+        <div class="rank-text"><h5>Tower of Hell</h5><span>👥 64M+ jogadores</span></div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- AD SIDEBAR 300×600 -->
+  <div class="sw">
+    <div class="sw-title">Publicidade</div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:600px;padding:8px;">
+      <div class="ad-label">Publicidade</div>
+      <ins class="adsbygoogle"
+           style="display:inline-block;width:300px;height:600px"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="6666666666"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <!-- GLOSSÁRIO -->
+  <div class="sw">
+    <div class="sw-title">📖 Glossário Gamer</div>
+    <div class="glossary">
+      <dl>
+        <div><dt>Robux</dt><dd>Moeda oficial do Roblox usada para comprar itens.</dd></div>
+        <div><dt>Avatar</dt><dd>Seu personagem customizável dentro do jogo.</dd></div>
+        <div><dt>Obby</dt><dd>Tipo de jogo com obstáculos para superar (obstacle).</dd></div>
+        <div><dt>RP (Roleplay)</dt><dd>Jogos onde você interpreta personagens.</dd></div>
+        <div><dt>DevEx</dt><dd>Programa que converte Robux em dinheiro real para criadores.</dd></div>
+        <div><dt>Group</dt><dd>Clãs/grupos onde jogadores se reúnem por tema.</dd></div>
+      </dl>
+    </div>
+  </div>
+
+</aside>
+</div>
+
+<!-- AD FOOTER BANNER -->
+<div class="ad-footer">
+  <div class="ad-label">Publicidade</div>
+  <ins class="adsbygoogle"
+       style="display:inline-block;width:728px;height:90px"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="7777777777"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">Roblox<span>BR</span> Guide</div>
+  <p>© 2026 RobloxBR Guide · Site independente, não afiliado à Roblox Corporation</p>
+  <div class="flinks">
+    <a href="#">Sobre</a>
+    <a href="#">Contato</a>
+    <a href="#">Privacidade</a>
+    <a href="#">Termos</a>
+    <a href="#">Anuncie</a>
+  </div>
+</footer>
+
+</body>
+</html>
